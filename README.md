@@ -26,7 +26,7 @@ Activate the gateway API with
 
 gcloud container clusters update dwk-cluster --location=europe-north2-a --gateway-api=standard
 
-
+Trying to use git actions for automatic deployment
 
 # Exercise submissions for Devops with Kubernetes on MOOC.fi, from Helsinki university
 ## Chapter 2

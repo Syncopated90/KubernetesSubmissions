@@ -8,6 +8,7 @@ resources:
   - manifests/database.yaml
   - manifests/httproute.yaml
   - manifests/configmap.yaml
+  - manifests/persistentvolumeclaim.yaml
 images:
  - name: PROJECT/BACKENDIMAGE
    newName: syncopated1/todo_backend:1.4
