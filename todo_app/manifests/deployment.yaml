@@ -20,7 +20,7 @@ spec:
             claimName: image-claim
       containers:
         - name: todo
-          image: syncopated1/todo_app:1.12
+          image: PROJECT/IMAGE
           envFrom:
           - configMapRef:
               name: todo-configmap

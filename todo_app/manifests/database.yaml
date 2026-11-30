@@ -31,16 +31,27 @@ spec:
               containerPort: 5432
           volumeMounts:
             - name: postgres-data-storage
-              mountPath: /data
+              mountPath: /var/lib/postgresql/data
   volumeClaimTemplates:
     - metadata:
         name: postgres-data-storage
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: local-path
+        storageClassName: db-storage-class
         resources:
           requests:
-            storage: 100Mi
+            storage: 1Gi
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: db-storage-class  # e.g., premium-rwo-wait
+  namespace: project
+provisioner: pd.csi.storage.gke.io   # Standard GKE CSI Driver
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+parameters:
+  type: pd-balanced # Use pd-balanced or pd-ssd for databases
 ---
 apiVersion: v1
 kind: Service
@@ -66,3 +77,4 @@ metadata:
 data:
   POSTGRES_PASSWORD: "postgres"
   POSTGRES_USER: "postgres"
+  PGDATA: "/var/lib/postgresql/data/pgdata"
