@@ -68,6 +68,6 @@ jobs:
         run: |-
           kustomize edit set image PROJECT/IMAGE=$TODO_IMAGE
           kustomize edit set image PROJECT/BACKENDIMAGE=$TODO_BACKEND_IMAGE
-          kustomize build todo_app/. | kubectl apply -f -
+          kustomize build . | kubectl apply -f -
           kubectl rollout status deployment $SERVICE
           kubectl get services -o wide
