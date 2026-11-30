@@ -53,8 +53,8 @@ jobs:
       
       - name: Build
         run: |
-          docker build -f Dockerfile.app --tag $TODO_IMAGE .
-          docker build -f Dockerfile.backend --tag $TODO_BACKEND_IMAGE .
+          docker build -f todo_app/Dockerfile.app --tag $TODO_IMAGE .
+          docker build -f todo_app/Dockerfile.backend --tag $TODO_BACKEND_IMAGE .
 
       - name: Publish
         run: |
@@ -68,6 +68,6 @@ jobs:
         run: |-
           kustomize edit set image PROJECT/IMAGE=$TODO_IMAGE
           kustomize edit set image PROJECT/BACKENDIMAGE=$TODO_BACKEND_IMAGE
-          kustomize build . | kubectl apply -f -
+          kustomize build todo_app/. | kubectl apply -f -
           kubectl rollout status deployment $SERVICE
           kubectl get services -o wide
