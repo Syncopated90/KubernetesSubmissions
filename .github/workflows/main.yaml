@@ -13,7 +13,8 @@ env:
   GKE_ZONE: europe-north2-a
   REGISTRY: europe-north2-docker.pkg.dev
   REPOSITORY: dwk-repo
-  #IMAGE: dwk-environments
+  IMAGE: todo
+  BACKENDIMAGE: todo-backend
   #SERVICE: dwk-environments
   BRANCH: ${{ github.ref_name }}
 jobs:
