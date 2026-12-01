@@ -26,8 +26,6 @@ Activate the gateway API with
 
 gcloud container clusters update dwk-cluster --location=europe-north2-a --gateway-api=standard
 
-dummy change
-
 # Exercise submissions for Devops with Kubernetes on MOOC.fi, from Helsinki university
 ## Chapter 2
 - [1.1] https://github.com/Syncopated90/KubernetesSubmissions/releases/tag/1_1
@@ -60,3 +58,4 @@ dummy change
 - [3.3] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.3
 - [3.4] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.4
 - [3.5] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.5
+- [3.6] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.6
