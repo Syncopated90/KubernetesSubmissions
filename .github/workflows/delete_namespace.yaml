@@ -1,0 +1,51 @@
+name: delete environment on branch delete
+on: 
+  delete:
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT_ID: ${{ secrets.GKE_PROJECT }}
+  GKE_CLUSTER: dwk-cluster
+  GKE_ZONE: europe-north2-a
+  REGISTRY: europe-north2-docker.pkg.dev
+  REPOSITORY: dwk-repo
+  IMAGE: todo
+  BACKENDIMAGE: todo-backend
+  #SERVICE: dwk-environments
+  BRANCH: ${{ github.ref_name }}
+jobs:
+  delete:
+    name: Delete namespace when branch is deleted
+    if: github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    environment: GKE_PROJECT
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: "${{ secrets.WORKLOAD_IDENTITY_PROVIDER }}"
+          service_account: "${{ secrets.SERVICE_ACCOUNT }}"
+
+      - name: 'Set up Cloud SDK'
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: 'Use gcloud CLI'
+        run: gcloud info
+      
+      - run: gcloud --quiet auth configure-docker $REGISTRY
+
+      - name: 'Get GKE credentials'
+        uses: 'google-github-actions/get-gke-credentials@v3'
+        with:
+          cluster_name: '${{ env.GKE_CLUSTER }}'
+          project_id: '${{ env.PROJECT_ID }}'
+          location: '${{ env.GKE_ZONE }}'
+          
+      - name: DeleteNamespace
+        if: github.ref_name != 'main'
+        run: |-
+          kubectl delete namespace ${{ github.event.ref }}
