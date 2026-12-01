@@ -54,8 +54,8 @@ jobs:
       
       - name: Build
         run: |
-          docker build -f todo_app/Dockerfile.app --tag $TODO_IMAGE .
-          docker build -f todo_app/Dockerfile.backend --tag $TODO_BACKEND_IMAGE .
+          docker build -f todo_app/Dockerfile.app --tag $TODO_IMAGE todo_app/
+          docker build -f todo_app/Dockerfile.backend --tag $TODO_BACKEND_IMAGE todo_app/
 
       - name: Publish
         run: |
