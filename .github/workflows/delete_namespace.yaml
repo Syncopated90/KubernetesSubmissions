@@ -44,9 +44,7 @@ jobs:
           cluster_name: '${{ env.GKE_CLUSTER }}'
           project_id: '${{ env.PROJECT_ID }}'
           location: '${{ env.GKE_ZONE }}'
-      - name: Logging
-        run: echo "Clean up for branch ${{ github.event.ref }}"
       - name: DeleteNamespace
-        if: github.ref_name != 'main'
         run: |-
+          echo "Clean up for branch ${{ github.event.ref }}"
           kubectl delete namespace ${{ github.event.ref }}
