@@ -26,6 +26,9 @@ Activate the gateway API with
 
 gcloud container clusters update dwk-cluster --location=europe-north2-a --gateway-api=standard
 
+Generate the secret storage-sa-key in the directory with gcloud_key.json with
+kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_key.json
+
 ## Pros and cons of DBaaS and managing your own database
 ### DBaaS:
 - Pros: Spend less time managing the DB. Granular and transparent price options. Handles updates and backups, security and high availability. Can be cheaper overall if staff costs are included.
@@ -70,3 +73,4 @@ gcloud container clusters update dwk-cluster --location=europe-north2-a --gatewa
 - [3.7] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.7
 - [3.8] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.8
 - [3.9] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.9
+- [3.10] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.10
