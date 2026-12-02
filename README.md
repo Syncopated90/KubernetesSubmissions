@@ -26,6 +26,14 @@ Activate the gateway API with
 
 gcloud container clusters update dwk-cluster --location=europe-north2-a --gateway-api=standard
 
+## Pros and cons of DBaaS and managing your own database
+### DBaaS:
+- Pros: Spend less time managing the DB. Granular and transparent price options. Handles updates and backups, security and high availability. Can be cheaper overall if staff costs are included.
+- Cons: Higher cost per compute units and storage volume, complex pricing structure. At least 30 % more expensive according to Google Cloud Assist (Gemini LLM). Need to learn new ways of interacting with the database, making backups etc.
+### DIY:
+- Pros: Larger choice of database managment systems. Highly customizable.
+- Cons: Need to handle setup and patching, security, networking and backups manually. Noone to call when everything breaks.
+
 # Exercise submissions for Devops with Kubernetes on MOOC.fi, from Helsinki university
 ## Chapter 2
 - [1.1] https://github.com/Syncopated90/KubernetesSubmissions/releases/tag/1_1
@@ -61,3 +69,4 @@ gcloud container clusters update dwk-cluster --location=europe-north2-a --gatewa
 - [3.6] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.6
 - [3.7] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.7
 - [3.8] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.8
+- [3.9] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.9
