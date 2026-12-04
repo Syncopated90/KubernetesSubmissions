@@ -75,3 +75,4 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 - [3.9] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.9
 - [3.10] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.10
 - [3.11] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.11
+- [3.12] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.12
