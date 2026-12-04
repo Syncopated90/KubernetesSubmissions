@@ -19,6 +19,13 @@ spec:
       containers:
         - name: todo-backend
           image: PROJECT/BACKENDIMAGE
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "10m"
+            limits:
+              memory: "96Mi"
+              cpu: "20m"
           envFrom:
           - configMapRef:
               name: backend-configmap

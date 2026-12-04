@@ -23,6 +23,13 @@ spec:
       containers:
         - name: todo
           image: PROJECT/IMAGE
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "10m"
+            limits:
+              memory: "96Mi"
+              cpu: "20m"
           envFrom:
           - configMapRef:
               name: todo-configmap
