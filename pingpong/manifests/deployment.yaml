@@ -16,7 +16,13 @@ spec:
     spec:
       containers:
         - name: pingpong
-          image: syncopated1/pingpong:1.16
+          image: syncopated1/pingpong:1.182
+          readinessProbe:
+            initialDelaySeconds: 10 # Initial delay until the readiness is tested
+            periodSeconds: 10 # How often to test
+            httpGet:
+               path: /healthz
+               port: 8000
           envFrom:
           - configMapRef:
               name: pingpong-configmap

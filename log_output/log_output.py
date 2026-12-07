@@ -1,6 +1,6 @@
 from time import sleep
 import os, random, string, datetime
-from flask import Flask
+from flask import Flask, jsonify
 import requests
 
 log_output = Flask(__name__)
@@ -9,6 +9,11 @@ def random_hash():
     return ''.join(random.choices(string.ascii_letters + string.digits, k = 16))
 def date_and_hash():
     return str(datetime.datetime.now()) + ': ' + random_hash()
+
+@log_output.route("/healthz")
+def healthz():
+    response = requests.get(os.environ['PINGPONG_URL'])
+    return jsonify(success = response.ok)
 
 @log_output.route("/")
 def index():

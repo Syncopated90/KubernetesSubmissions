@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask, jsonify, make_response
 import psycopg2
 
 pingpong = Flask(__name__)
@@ -22,6 +22,21 @@ def get_pings(conn):
     cur = conn.cursor()
     cur.execute("SELECT pings FROM ping_nr")
     return cur.fetchall()
+
+@pingpong.route("/healthz")
+def readiness():
+    try:
+        print("doing readiness probe")
+        conn = connect_to_db()
+        print("connected to database")
+        ping = get_pings(conn)[0][0]
+        print(f"Checking if database is online: {ping}")
+        conn.close()
+        return jsonify(success = True)
+    except:
+        print("database is not online")
+        response = make_response("Server not reachable", 500)
+        return response
 
 @pingpong.route("/")
 def ping_pong():

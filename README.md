@@ -4,8 +4,9 @@ How to run the project:
 Setup monitoring: follow the readme in monitoring/.
 
 Apply gateway.yaml in the root directory if gateways are used. You also need to setup the relevant databases, scripts for this are found in dbscript.txt in the todo and pingpong directories.
+## k3d:
 
-Google Kubernetes Engine:
+## Google Kubernetes Engine:
 Build the cluster with 
 
 gcloud container clusters create dwk-cluster --zone=europe-north2-a --cluster-version=1.36 --disk-size=32 --num-nodes=2 --machine-type=e2-small
@@ -76,3 +77,5 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 - [3.10] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.10
 - [3.11] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.11
 - [3.12] https://github.com/Syncopated90/KubernetesSubmissions/tree/3.12
+## Chapter 5
+- [4.1] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.1

@@ -15,7 +15,13 @@ spec:
     spec:
       containers:
         - name: log-output
-          image: syncopated1/log_output:1.91
+          image: syncopated1/log_output:1.10
+          readinessProbe:
+            initialDelaySeconds: 10 # Initial delay until the readiness is tested
+            periodSeconds: 10 # How often to test
+            httpGet:
+               path: /healthz
+               port: 8000
           envFrom:
           - configMapRef:
               name: log-urls-configmap
