@@ -38,6 +38,8 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 - Pros: Larger choice of database managment systems. Highly customizable.
 - Cons: Need to handle setup and patching, security, networking and backups manually. Noone to call when everything breaks.
 
+
+
 # Exercise submissions for Devops with Kubernetes on MOOC.fi, from Helsinki university
 ## Chapter 2
 - [1.1] https://github.com/Syncopated90/KubernetesSubmissions/releases/tag/1_1
@@ -80,3 +82,8 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 ## Chapter 5
 - [4.1] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.1
 - [4.2] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.2
+
+
+
+### Prometheus query for exercise 4.3
+sum(kube_pod_info{created_by_kind="StatefulSet", namespace="monitoring"})
