@@ -23,6 +23,17 @@ To scale down the cluster when not in use, use
 
 gcloud container clusters resize dwk-cluster --node-pool default-pool --num-nodes 0 --zone europe-north2-a
 
+Scale up the cluster to 5 nodes with:
+
+gcloud container clusters resize dwk-cluster --node-pool default-pool --num-nodes 5 --zone europe-north2-a
+
+Upgrade the nodes in the cluster to medium ones with:
+
+gcloud container node-pools update default-pool \
+    --cluster=dwk-cluster \
+    --zone=europe-north2-a \
+    --machine-type=e2-medium
+
 Activate the gateway API with
 
 gcloud container clusters update dwk-cluster --location=europe-north2-a --gateway-api=standard
@@ -38,6 +49,10 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 - Pros: Larger choice of database managment systems. Highly customizable.
 - Cons: Need to handle setup and patching, security, networking and backups manually. Noone to call when everything breaks.
 
+
+
+### Prometheus query for exercise 4.3
+sum(kube_pod_info{created_by_kind="StatefulSet", namespace="monitoring"})
 
 
 # Exercise submissions for Devops with Kubernetes on MOOC.fi, from Helsinki university
@@ -83,8 +98,4 @@ kubectl create secret generic storage-sa-key --from-file=gcloud_key.json=gcloud_
 - [4.1] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.1
 - [4.2] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.2
 - [4.3] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.3
-
-
-
-### Prometheus query for exercise 4.3
-sum(kube_pod_info{created_by_kind="StatefulSet", namespace="monitoring"})
+- [4.4] https://github.com/Syncopated90/KubernetesSubmissions/tree/4.4
