@@ -1,6 +1,6 @@
 import os, random, string, datetime
 import logging
-from flask import Flask, render_template, redirect, url_for, request
+from flask import Flask, render_template, redirect, url_for, request, jsonify, make_response
 import sys
 from pathlib import Path
 from shutil import copyfileobj
@@ -31,6 +31,16 @@ download_image(os.environ.get('PICSUM_URL'), os.path.join(app.static_folder, "im
 image_time = datetime.datetime.now()
 todo_list = ["make bed", "buy more coffee", "feed the cat"]
 
+@app.route('/healthz')
+def healthz():
+    try:
+        backend_response = requests.get(os.environ.get("GET_TODO_LIST_URL"))
+        if backend_response is not None:
+            return jsonify(sucess=True)    
+        return make_response('no connection to backend', 500)
+    except:
+        return make_response('no connection to backend', 500)
+    
 @app.route("/")
 def index():
     global image_time, todo_list
@@ -43,6 +53,12 @@ def index():
 
 @app.route('/', methods=['POST'])
 def index_post():
+    print(f"request: {request}")
+    print(f"request.form: {request.form}")
+    if 'closeApp' in request.form:
+        print(f"{request.form['closeApp']}")
+        os._exit(0)
+    print('Got past if no closeApp')
     text = request.form['text']
     print(text)
     requests.post(os.environ.get('POST_TODO_ITEM_URL'), data={'text':text})

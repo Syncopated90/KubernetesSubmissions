@@ -11,6 +11,6 @@ resources:
   - todo_app/manifests/persistentvolumeclaim.yaml
 images:
  - name: PROJECT/BACKENDIMAGE
-   newName: syncopated1/todo_backend:1.4
+   newName: syncopated1/todo_backend:1.41
  - name: PROJECT/IMAGE
-   newName: syncopated1/todo_app:1.12
+   newName: syncopated1/todo_app:1.135

@@ -31,7 +31,12 @@ def get_todos(conn):
     for (_, todo) in results:
         todos.append(todo)
     return todos
-
+@todo_backend.route('/healthz', methods=['GET'])
+def healthz():
+    conn = connect_to_db()
+    todos = get_todos(conn)
+    conn.close()
+    return jsonify(success = True)
 @todo_backend.route('/get-todo-list', methods=['GET'])
 def get_lists():
     conn = connect_to_db()
