@@ -1,12 +1,13 @@
 Connect with 
 kubectl exec -it db-sts-0 -- sh
 psql -d postgres -U postgres
-\c pings
+\c todo
 \l to list databases
 CREATE DATABASE Todo;
 CREATE TABLE Todos(
     todo_id SERIAL PRIMARY KEY, 
-    todo VARCHAR(200) NOT NULL
+    todo VARCHAR(200) NOT NULL,
+    done BOOLEAN NOT NULL DEFAULT FALSE
 );
 INSERT INTO Todos (todo) VALUES ('buy food');
 INSERT INTO Todos (todo) VALUES ('feed the cats');

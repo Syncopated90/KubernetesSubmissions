@@ -8,3 +8,4 @@ data:
   PICSUM_URL: "https://picsum.photos/1200"
   GET_TODO_LIST_URL: 'http://todo-backend-svc.project.svc.cluster.local:2345/get-todo-list'
   POST_TODO_ITEM_URL: 'http://todo-backend-svc.project.svc.cluster.local:2345/post-todo-item'
+  PUT_TODO_URL: 'http://todo-backend-svc.project.svc.cluster.local:2345/todos/'

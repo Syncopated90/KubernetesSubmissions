@@ -12,6 +12,10 @@ def connect_to_db():
         password= os.environ["DB_PASSWORD"]
     )
     return conn
+def mark_todo_as_done(conn, id):
+    cur = conn.cursor()
+    cur.execute('UPDATE Todos SET done = TRUE WHERE todo_id = %s', (id,))
+    conn.commit()
 def store_todo(conn, todo):
     cur = conn.cursor()
     cur.execute("INSERT INTO Todos (todo) VALUES (%s)", (todo,))
@@ -28,9 +32,16 @@ def get_todos(conn):
     print(results[0][0])
     print(type(results[0][0]))'''
     todos = []
-    for (_, todo) in results:
+    for todo in results:
         todos.append(todo)
     return todos
+@todo_backend.route('/todos/<id>', methods=['PUT'])
+def mark_todo_done(id):
+    print(f"id to mark as done: {id}")
+    conn = connect_to_db()
+    mark_todo_as_done(conn, id)
+    conn.close()
+    return jsonify(success = True)
 @todo_backend.route('/healthz', methods=['GET'])
 def healthz():
     conn = connect_to_db()

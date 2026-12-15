@@ -14,7 +14,16 @@
     <div>
         Current todo's:
         {% for todo in todo_list %}
-        <div>{{todo}}</div>
+        {% if not todo[2]%}
+        <div>{{todo[1]}} <form method="POST">
+                <input type="submit" style="color:green" value="Mark as done">
+                <input type="hidden" name="id" value="{{todo[0]}}">
+                <input type="hidden" name="method" value="PUT">
+            </form>
+        </div>
+        {% else %}
+        <div><s>{{todo[1]}}</s> <span style="color:red">DONE</span></div>
+        {% endif %}
         {% endfor %}
     </div>
     <div><form method="POST">

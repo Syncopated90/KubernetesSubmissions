@@ -31,17 +31,7 @@ download_image(os.environ.get('PICSUM_URL'), os.path.join(app.static_folder, "im
 image_time = datetime.datetime.now()
 todo_list = ["make bed", "buy more coffee", "feed the cat"]
 
-@app.route('/healthz')
-def healthz():
-    try:
-        backend_response = requests.get(os.environ.get("GET_TODO_LIST_URL"))
-        if backend_response is not None:
-            return jsonify(sucess=True)    
-        return make_response('no connection to backend', 500)
-    except:
-        return make_response('no connection to backend', 500)
-    
-@app.route("/")
+@app.route("/", methods=['GET'])
 def index():
     global image_time, todo_list
     if (image_time + datetime.timedelta(minutes=10)) < datetime.datetime.now():
@@ -49,12 +39,19 @@ def index():
         download_image(os.environ.get('PICSUM_URL'), os.path.join(app.static_folder, "image.jpg"))
     backend_response = requests.get(os.environ.get("GET_TODO_LIST_URL"))
     todo_list = backend_response.json()
+    print(todo_list)
+    for item in todo_list:
+        print(item)
     return render_template("index.html", image=url_for("static", filename="image.jpg"), todo_list = todo_list)
 
 @app.route('/', methods=['POST'])
 def index_post():
     print(f"request: {request}")
     print(f"request.form: {request.form}")
+    if request.form.get('method') is not None:
+        print(f"PUT URL: {os.environ.get('PUT_TODO_URL')}{request.form['id']}")
+        requests.put(os.environ.get('PUT_TODO_URL') + request.form['id'])
+        return redirect(url_for('index'))
     if 'closeApp' in request.form:
         print(f"{request.form['closeApp']}")
         os._exit(0)
@@ -64,7 +61,17 @@ def index_post():
     requests.post(os.environ.get('POST_TODO_ITEM_URL'), data={'text':text})
     return redirect(url_for('index'))
     #return render_template("index.html", image=url_for("static", filename="image.jpg"), todo_list = todo_list)
-    
+
+@app.route('/healthz')
+def healthz():
+    try:
+        backend_response = requests.get(os.environ.get("GET_TODO_LIST_URL"))
+        if backend_response is not None:
+            return jsonify(sucess=True)    
+        return make_response('no connection to backend', 500)
+    except:
+        return make_response('no connection to backend', 500)
+   
 #is run by PORT=1234 python app.py to open on port 1234
 if __name__ == '__main__':
     if os.environ.get('PORT') is not None:

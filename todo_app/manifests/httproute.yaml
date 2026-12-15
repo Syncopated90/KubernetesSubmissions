@@ -28,3 +28,10 @@ spec:
     backendRefs:
     - name: todo-backend-svc
       port: 2345
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /todos/
+    backendRefs:
+    - name: todo-backend-svc
+      port: 2345
