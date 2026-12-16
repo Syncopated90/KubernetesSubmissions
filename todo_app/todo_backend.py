@@ -1,6 +1,8 @@
 from flask import Flask, request, jsonify
 import psycopg2
 import os
+import asyncio
+import nats
 
 todo_backend = Flask(__name__)
 
@@ -35,6 +37,11 @@ def get_todos(conn):
     for todo in results:
         todos.append(todo)
     return todos
+async def publish_to_nats(todo):
+    nc = await nats.connect("nats://my-nats.nats.svc.cluster.local:4222")
+    await nc.publish("dwk-nats", todo.encode())
+    await nc.flush()
+    await nc.close()
 @todo_backend.route('/todos/<id>', methods=['PUT'])
 def mark_todo_done(id):
     print(f"id to mark as done: {id}")
@@ -56,7 +63,7 @@ def get_lists():
     return jsonify(todos)
 
 @todo_backend.route('/post-todo-item', methods=['POST'])
-def post_lists():
+async def post_lists():
     conn = connect_to_db()
     todo_added = request.form['text']
     print(todo_added)
@@ -65,12 +72,15 @@ def post_lists():
         return jsonify(success=False)
     store_todo(conn, todo_added)
     conn.close()
+
+    await publish_to_nats(todo_added) 
+
     return jsonify(success=True)
 
 if __name__ == '__main__':
     if os.environ.get('PORT') is not None:
         print("Server started in port " + str(os.environ['PORT']))
-        todo_backend.run(host="0.0.0.0", port=os.environ['PORT'])
+        asyncio.run(todo_backend.run(host="0.0.0.0", port=os.environ['PORT']))
     else:
         print("Server started in port 8000")
         todo_backend.run(host="0.0.0.0", port=8000)
